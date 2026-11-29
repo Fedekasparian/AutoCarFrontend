@@ -56,10 +56,18 @@ export async function pagarPedido(page) {
         await page.waitForURL(/installments/, { timeout: 8000 });
     }).toPass({ timeout: 60_000 });
     await page.getByText(/^1x/).first().click();
-    await page.getByRole('button', { name: 'Pagar' }).click();
-    await expect(page.locator('h1')).toContainText('se acreditó', { timeout: 60_000 });
-    await page.getByRole('link', { name: 'Volver a la tienda' }).click();
-    await page.waitForURL(/verificacion\.html\?id=\d+/, { timeout: 90_000 });
+    // En las cuotas, unas versiones de Mercado Pago tienen "Pagar" y otras "Continuar" (y "Pagar" en el paso siguiente)
+    const pagar = page.getByRole('button', { name: 'Pagar' });
+    const seguir = page.getByRole('button', { name: 'Continuar' });
+    await expect(pagar.or(seguir)).toBeVisible({ timeout: 30_000 });
+    if (await seguir.isVisible()) await seguir.click();
+    await pagar.click();
+    // Mercado Pago a veces muestra "se acreditó" con "Volver a la tienda" y a veces vuelve directo a AutoCar
+    const volver = page.getByRole('link', { name: 'Volver a la tienda' });
+    await expect(async () => {
+        if (await volver.isVisible()) await volver.click();
+        expect(page.url()).toMatch(/verificacion\.html\?id=\d+/);
+    }).toPass({ timeout: 90_000 });
     const id = Number(new URL(page.url()).searchParams.get('id'));
     await expect(page.locator('#resumen')).toContainText('Pagado con Mercado Pago', { timeout: 60_000 });
     return id;
