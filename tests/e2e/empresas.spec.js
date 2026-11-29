@@ -68,8 +68,11 @@ test('Explorar ordena por "Más relevantes" y filtra por vendedor', async ({ pag
     await page.goto(pagina('pages/info/home.html'));
     await expect(page.locator('#f-orden')).toHaveValue('');
     await expect(page.locator('#f-orden option').first()).toHaveText('Más relevantes');
+    // El vendedor está en "Más filtros" y la búsqueda sale al tocar "Buscar"
     const pedido = page.waitForRequest((r) => r.url().includes('/api/vehiculos') && r.url().includes('vendedor=empresa'));
+    await page.locator('summary', { hasText: 'Más filtros' }).click();
     await page.selectOption('#f-vendedor', 'empresa');
+    await page.click('.explorar-enviar');
     await pedido;
     await expect(page).toHaveURL(/vendedor=empresa/);
     await expect(page.locator('.filtros-activos')).toContainText('Solo concesionarias');

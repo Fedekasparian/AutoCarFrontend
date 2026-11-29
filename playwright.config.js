@@ -11,6 +11,7 @@ const bypass = process.env.VERCEL_AUTOMATION_BYPASS_SECRET;
 
 export default defineConfig({
     testDir: 'tests/e2e',
+    testIgnore: 'abm/**', // los ABM (los videos) tienen su propia config: playwright.abm.config.js
     timeout: 60_000, // el servicio gratuito de Render tarda en despertar
     expect: { timeout: 15_000 },
     retries: process.env.CI ? 1 : 0,
