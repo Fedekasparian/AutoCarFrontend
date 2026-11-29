@@ -257,7 +257,13 @@ formularios.alEnviar(formFalla, async (datos) => {
 const entradaFoto = document.getElementById('patente_foto');
 const estadoFoto = document.getElementById('patente_foto-estado');
 const cajaFoto = document.getElementById('chapa');
-const previaFoto = document.getElementById('patente_foto-previa');
+// La vista previa se crea acá y no en el HTML: un <img> sin src no es válido
+const previaFoto = document.createElement('img');
+previaFoto.className = 'chapa__foto';
+previaFoto.id = 'patente_foto-previa';
+previaFoto.alt = 'Foto de la chapa';
+previaFoto.hidden = true;
+cajaFoto.querySelector('.chapa__marco').append(previaFoto);
 
 // La caja muestra la foto guardada (o la que se está subiendo) y cambia el texto: sacar una o cambiarla
 function verFoto(src) {
