@@ -69,7 +69,7 @@ test('el admin recorre las estadísticas y ve la fórmula de para vos', async ({
         await expect(page.locator('#informe-cuenta dt')).toHaveCount(4);
         await expect(page.locator('#informe-cuenta .informe-plata__fila--neta dt')).toContainText('Ingresos del período');
         await expect(page.locator('#informe-cuenta')).toContainText('Clics a plataformas');
-        await expect(page.locator('#informe-notas')).toContainText('Clics pendientes');
+        await expect(page.locator('#informe-notas')).toContainText('lo que todavía no se liquidó');
         // Comparar las fuentes: conclusiones, barras, una fila por fuente y una línea por fuente en el gráfico
         await expect(page.locator('#comparar-fuentes')).toBeVisible();
         await expect(page.locator('#conclusiones-plata > li').first()).toBeVisible();
@@ -114,7 +114,7 @@ test('el admin recorre las estadísticas y ve la fórmula de para vos', async ({
     await test.step('Plata reúne las liquidaciones mensuales y los convenios', async () => {
         await page.getByRole('button', { name: 'Plata', exact: true }).click();
         await expect(page.getByRole('button', { name: 'Afiliaciones', exact: true })).toHaveCount(0);
-        await page.locator('#p-plata summary').filter({ hasText: 'Afiliaciones y cobros mensuales' }).click();
+        await page.locator('#afiliaciones > summary').click(); // por el id: el título de la sección cambió
         await expect(page.locator('#kpis-afiliacion > li')).toHaveCount(3);
         await expect(page.locator('#tabla-afiliacion-mes thead th')).toHaveCount(6);
         await expect(page.locator('#tabla-afiliacion-mes tbody tr').last()).toContainText('Total del mes');
