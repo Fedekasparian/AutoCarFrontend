@@ -9,6 +9,7 @@ AutoCar conecta a quienes compran y publican autos usados con mecánicos indepen
 - [Guía de uso y alcance de la inspección](Entrega_Final/guia-de-uso.md). Incluye el recorrido de la demo, cómo se estiman los arreglos y la decisión sobre reclamos de la E4.
 - [Arquitectura, modelo de objetos y ejemplo de una inspección](Entrega_Final/arquitectura-y-modelo.md).
 - [Seguridad por capa](Entrega_Final/seguridad-por-capa.md).
+- [Uso de inteligencia artificial](Entrega_Final/uso-de-ia.md): qué herramienta usamos, para qué y en qué partes del código.
 - [Presentación final](Entrega_Final/AutoCar-presentacion-final.pptx). Las decisiones de las entregas anteriores se conservan en sus carpetas con su fecha.
 
 ## Ejecutar y probar el front
